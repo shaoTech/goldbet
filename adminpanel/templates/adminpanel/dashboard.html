@@ -1,0 +1,738 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoldBet | Admin Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #E8BD50;
+            --gold-light: #F6D77F;
+            --black: #101010;
+            --dark: #181818;
+            --card: #202020;
+            --white: #FFFFFF;
+            --muted: #A5A5A5;
+            --border: #303030;
+            --green: #36C78B;
+            --red: #FF6262;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F4F4F4;
+            color: #171717;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 255px;
+            background: var(--black);
+            color: var(--white);
+            padding: 28px 18px;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: var(--gold);
+            margin: 0 10px 8px;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--white);
+        }
+
+        .sidebar-subtitle {
+            color: #999;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin: 0 10px 38px;
+        }
+
+        .menu-title {
+            color: #888;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin: 25px 10px 12px;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 12px;
+            border-radius: 8px;
+            color: #D5D5D5;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 5px;
+            transition: .2s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: rgba(232,189,80,.13);
+            color: var(--gold);
+        }
+
+        .menu-icon {
+            width: 20px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar-bottom {
+            border-top: 1px solid var(--border);
+            margin-top: 35px;
+            padding-top: 20px;
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            flex: 1;
+            margin-left: 255px;
+            min-width: 0;
+        }
+
+        .topbar {
+            height: 75px;
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 35px;
+            border-bottom: 1px solid #EAEAEA;
+        }
+
+        .topbar h2 {
+            font-size: 19px;
+            color: var(--black);
+        }
+
+        .admin-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .admin-avatar {
+            width: 39px;
+            height: 39px;
+            border-radius: 50%;
+            background: var(--gold);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--black);
+            font-weight: 800;
+        }
+
+        .admin-details strong {
+            display: block;
+            font-size: 12px;
+            color: var(--black);
+        }
+
+        .admin-details small {
+            color: #777;
+            font-size: 11px;
+        }
+
+        .content {
+            padding: 32px 35px;
+        }
+
+        .welcome {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        .welcome h1 {
+            font-size: 25px;
+            color: var(--black);
+            margin-bottom: 7px;
+        }
+
+        .welcome p {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .date-label {
+            background: #FFF8E6;
+            color: #8A6513;
+            border: 1px solid #F0D995;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* STATISTICS */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #EAEAEA;
+            box-shadow: 0 3px 12px rgba(0,0,0,.025);
+        }
+
+        .stat-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .stat-label {
+            color: #555;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .stat-icon {
+            width: 39px;
+            height: 39px;
+            border-radius: 10px;
+            background: #FFF5D9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+        }
+
+        .stat-card h3 {
+            font-size: 27px;
+            color: var(--black);
+            margin-bottom: 5px;
+        }
+
+        .stat-card small {
+            font-size: 11px;
+            color: #777;
+        }
+
+        .gold-card {
+            background: var(--black);
+            border-color: var(--black);
+        }
+
+        .gold-card .stat-label,
+        .gold-card small {
+            color: #D5D5D5;
+        }
+
+        .gold-card h3 {
+            color: var(--gold);
+        }
+
+        .gold-card .stat-icon {
+            background: rgba(232,189,80,.15);
+        }
+
+        /* PANELS */
+        .panel {
+            background: var(--white);
+            border: 1px solid #EAEAEA;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 21px 23px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #EEEEEE;
+        }
+
+        .panel-header h3 {
+            color: var(--black);
+            font-size: 15px;
+        }
+
+        .panel-header p {
+            color: #777;
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        .view-all {
+            color: #987019;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* TABLE */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        thead {
+            background: var(--black);
+        }
+
+        th {
+            padding: 15px 20px;
+            text-align: left;
+            font-size: 11px;
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        td {
+            padding: 16px 20px;
+            border-bottom: 1px solid #EEEEEE;
+            font-size: 12px;
+            color: #333;
+        }
+
+        tbody tr:hover {
+            background: #FFFCF3;
+        }
+
+        .amount {
+            font-weight: 700;
+            color: var(--black);
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .status.pending {
+            background: #FFF3D3;
+            color: #946600;
+        }
+
+        .status.approved {
+            background: #DFF8EC;
+            color: #16794D;
+        }
+
+        .status.rejected {
+            background: #FFE3E3;
+            color: #B52D2D;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 35px 15px;
+            color: #777;
+        }
+
+        /* QUICK ACTIONS */
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            padding: 22px;
+        }
+
+        .quick-card {
+            border: 1px solid #EAEAEA;
+            border-radius: 10px;
+            padding: 20px;
+            transition: .2s;
+        }
+
+        .quick-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .quick-card .quick-icon {
+            font-size: 23px;
+            margin-bottom: 13px;
+        }
+
+        .quick-card h4 {
+            color: var(--black);
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .quick-card p {
+            color: #777;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #888;
+            font-size: 11px;
+        }
+
+        /* MOBILE */
+        @media(max-width: 1100px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 750px) {
+            .sidebar {
+                width: 70px;
+                padding: 25px 10px;
+            }
+
+            .logo {
+                font-size: 15px;
+                text-align: center;
+                margin: 0 0 8px;
+            }
+
+            .sidebar-subtitle,
+            .menu-title,
+            .menu a span:last-child {
+                display: none;
+            }
+
+            .menu a {
+                justify-content: center;
+                padding: 14px 5px;
+            }
+
+            .menu-icon {
+                font-size: 19px;
+            }
+
+            .main {
+                margin-left: 70px;
+            }
+
+            .topbar {
+                padding: 0 15px;
+                height: 65px;
+            }
+
+            .topbar h2 {
+                font-size: 16px;
+            }
+
+            .content {
+                padding: 22px 15px;
+            }
+
+            .welcome {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .welcome h1 {
+                font-size: 21px;
+            }
+
+            .stats-grid {
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-card h3 {
+                font-size: 22px;
+            }
+
+            .quick-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-details {
+                display: none;
+            }
+        }
+
+        @media(max-width: 380px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">GOLD<span>BET</span></div>
+        <p class="sidebar-subtitle">ADMINISTRATION PANEL</p>
+
+        <div class="menu">
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <a href="{% url 'admin_dashboard' %}" class="active">
+                <span class="menu-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <p class="menu-title">MANAGEMENT</p>
+
+            <a href="#wallet-requests">
+                <span class="menu-icon">▣</span>
+                <span>Wallet Requests</span>
+            </a>
+
+            <a href="#users">
+                <span class="menu-icon">♙</span>
+                <span>Users</span>
+            </a>
+
+            <a href="#matches">
+                <span class="menu-icon">⚽</span>
+                <span>Football Matches</span>
+            </a>
+
+            <a href="#bets">
+                <span class="menu-icon">▤</span>
+                <span>Bet History</span>
+            </a>
+
+            <a href="#reports">
+                <span class="menu-icon">▥</span>
+                <span>Reports</span>
+            </a>
+
+            <div class="sidebar-bottom">
+
+                <a href="{% url 'admin:index' %}">
+                    <span class="menu-icon">⚙</span>
+                    <span>Django Admin</span>
+                </a>
+
+                <a href="{% url 'logout' %}">
+                    <span class="menu-icon">↪</span>
+                    <span>Logout</span>
+                </a>
+
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <header class="topbar">
+            <h2>Admin Dashboard</h2>
+
+            <div class="admin-info">
+                <div class="admin-avatar">A</div>
+                <div class="admin-details">
+                    <strong>{{ request.user.phone }}</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+        </header>
+
+        <div class="content">
+
+            <!-- WELCOME -->
+            <section class="welcome">
+                <div>
+                    <h1>Welcome Back, Admin!</h1>
+                    <p>Here's what's happening with your GoldBet platform.</p>
+                </div>
+
+                <div class="date-label">
+                    GOLD BET MANAGEMENT
+                </div>
+            </section>
+
+            <!-- STATISTICS -->
+            <section class="stats-grid">
+
+                <div class="stat-card gold-card">
+                    <div class="stat-top">
+                        <span class="stat-label">TOTAL USERS</span>
+                        <div class="stat-icon">♙</div>
+                    </div>
+                    <h3>{{ total_users|default:0 }}</h3>
+                    <small>Registered accounts</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">TOTAL DEPOSITS</span>
+                        <div class="stat-icon">▣</div>
+                    </div>
+                    <h3>{{ total_deposits|default:0 }}</h3>
+                    <small>All deposit requests</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">PENDING DEPOSITS</span>
+                        <div class="stat-icon">◷</div>
+                    </div>
+                    <h3>{{ pending_deposits|default:0 }}</h3>
+                    <small>Awaiting review</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">APPROVED DEPOSITS</span>
+                        <div class="stat-icon">✓</div>
+                    </div>
+                    <h3>{{ approved_deposits|default:0 }}</h3>
+                    <small>Approved requests</small>
+                </div>
+
+            </section>
+
+            <!-- RECENT TRANSACTIONS -->
+            <section class="panel" id="wallet-requests">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Recent Wallet Requests</h3>
+                        <p>Latest deposit and withdrawal activity</p>
+                    </div>
+
+                    <a href="{% url 'admin:index' %}" class="view-all">
+                        OPEN ADMIN →
+                    </a>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>USER</th>
+                                <th>TYPE</th>
+                                <th>AMOUNT</th>
+                                <th>REFERENCE</th>
+                                <th>STATUS</th>
+                                <th>DATE</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for item in recent_requests %}
+                            <tr>
+                                <td>{{ item.user.phone }}</td>
+                                <td>{{ item.get_request_type_display }}</td>
+                                <td class="amount">TSh {{ item.amount|floatformat:2 }}</td>
+                                <td>{{ item.reference|default:"—" }}</td>
+                                <td>
+                                    <span class="status {{ item.status }}">
+                                        {{ item.get_status_display }}
+                                    </span>
+                                </td>
+                                <td>{{ item.created_at|date:"d M Y" }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="6" class="empty-state">
+                                    No wallet requests available yet.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- QUICK ACTIONS -->
+            <section class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Management Overview</h3>
+                        <p>Quick access to your platform management sections</p>
+                    </div>
+                </div>
+
+                <div class="quick-grid">
+
+                    <a href="{% url 'admin_wallet_requests' %}" class="quick-card">
+                        <div class="quick-icon">💰</div>
+                        <h4>Wallet Management</h4>
+                        <p>Monitor deposits and withdrawal requests.</p>
+                    </a>
+
+                    <a href="{% url 'admin_users' %}" class="quick-card">
+                        <div class="quick-icon">👥</div>
+                        <h4>User Management</h4>
+                        <p>Manage registered GoldBet accounts.</p>
+                    </a>
+
+                    <a href="{% url 'admin_matches' %}" class="quick-card">
+                        <div class="quick-icon">⚽</div>
+                        <h4>Football Management</h4>
+                        <p>Manage football matches and betting odds.</p>
+                    </a>
+
+                </div>
+
+            </section>
+
+            <footer class="footer">
+                © {% now "Y" %} GoldBet. All Rights Reserved.
+            </footer>
+
+        </div>
+    </main>
+
+</div>
+
+</body>
+</html>

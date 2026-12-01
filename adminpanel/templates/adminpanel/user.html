@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoldBet | User Management</title>
+
+    <style>
+        :root {
+            --gold: #E8BD50;
+            --gold-light: #F6D77F;
+            --black: #101010;
+            --dark: #181818;
+            --white: #FFFFFF;
+            --muted: #A7A7A7;
+            --background: #F5F5F5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--background);
+            color: var(--black);
+        }
+
+        .sidebar {
+            width: 245px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: var(--black);
+            padding: 28px 18px;
+            color: var(--white);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: var(--gold);
+            margin: 0 0 40px 10px;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        .nav-title {
+            color: #777;
+            font-size: 11px;
+            margin: 25px 10px 12px;
+            text-transform: uppercase;
+        }
+
+        .nav-link {
+            display: block;
+            color: #ccc;
+            text-decoration: none;
+            padding: 14px 12px;
+            border-radius: 8px;
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: rgba(232,189,80,.14);
+            color: var(--gold);
+        }
+
+        .main {
+            margin-left: 245px;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .topbar h1 {
+            font-size: 25px;
+        }
+
+        .admin-label {
+            background: var(--black);
+            color: var(--gold);
+            padding: 11px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 23px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,.04);
+        }
+
+        .stat-card p {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h2 {
+            font-size: 27px;
+            color: var(--black);
+        }
+
+        .table-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,.04);
+        }
+
+        .table-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+        }
+
+        .table-heading h2 {
+            font-size: 19px;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 8px;
+        }
+
+        .search-form input {
+            padding: 11px 13px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            outline: none;
+            min-width: 210px;
+        }
+
+        .search-form button {
+            background: var(--black);
+            color: var(--gold);
+            border: none;
+            padding: 11px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px 12px;
+            background: #181818;
+            color: var(--gold);
+            font-size: 12px;
+        }
+
+        td {
+            padding: 16px 12px;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+            color: #333;
+        }
+
+        .status {
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .active-status {
+            background: #e3f6e9;
+            color: #188344;
+        }
+
+        .suspended-status {
+            background: #ffe6e6;
+            color: #c62828;
+        }
+
+        .action-form {
+            display: inline;
+        }
+
+        .action-btn {
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .suspend-btn {
+            background: #ffe6e6;
+            color: #c62828;
+        }
+
+        .activate-btn {
+            background: #e3f6e9;
+            color: #188344;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 13px 16px;
+            border-radius: 8px;
+            background: #e3f6e9;
+            color: #188344;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #888;
+        }
+
+        @media(max-width: 850px) {
+            .sidebar {
+                width: 70px;
+                padding: 20px 8px;
+            }
+
+            .logo {
+                font-size: 0;
+                margin: 0 0 35px;
+                text-align: center;
+            }
+
+            .logo:first-letter {
+                font-size: 25px;
+            }
+
+            .nav-title {
+                display: none;
+            }
+
+            .nav-link {
+                font-size: 0;
+                text-align: center;
+                padding: 15px 5px;
+            }
+
+            .nav-link:first-letter {
+                font-size: 16px;
+            }
+
+            .main {
+                margin-left: 70px;
+                padding: 20px 12px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 480px) {
+            .topbar h1 {
+                font-size: 19px;
+            }
+
+            .admin-label {
+                font-size: 11px;
+                padding: 9px;
+            }
+
+            .table-card {
+                padding: 15px;
+            }
+
+            .search-form {
+                width: 100%;
+            }
+
+            .search-form input {
+                min-width: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">G<span>BET</span></div>
+
+    <p class="nav-title">Main Menu</p>
+    <a href="{% url 'admin_dashboard' %}" class="nav-link">Dashboard</a>
+    <a href="{% url 'admin_wallet_requests' %}" class="nav-link">Wallet Management</a>
+    <a href="{% url 'admin_users' %}" class="nav-link active">User Management</a>
+
+    <p class="nav-title">Other</p>
+    <a href="{% url 'login' %}" class="nav-link">Logout</a>
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <h1>User Management</h1>
+        <div class="admin-label">GOLDBET ADMIN</div>
+    </header>
+
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+        <div class="message">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <section class="stats">
+        <div class="stat-card">
+            <p>Total Users</p>
+            <h2>{{ total_users }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Active Users</p>
+            <h2>{{ active_users }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Suspended Users</p>
+            <h2>{{ suspended_users }}</h2>
+        </div>
+    </section>
+
+    <section class="table-card">
+
+        <div class="table-heading">
+            <h2>Registered Users</h2>
+
+            <form method="GET" class="search-form">
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="Search phone number..."
+                    value="{{ search_query }}"
+                >
+                <button type="submit">Search</button>
+            </form>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>PHONE NUMBER</th>
+                        <th>WALLET BALANCE</th>
+                        <th>JOINED DATE</th>
+                        <th>STATUS</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>#{{ user.id }}</td>
+                        <td>{{ user.phone }}</td>
+                        <td>TSh {{ user.balance|floatformat:2 }}</td>
+                        <td>{{ user.date_joined|date:"d M Y" }}</td>
+
+                        <td>
+                            {% if user.is_suspended %}
+                            <span class="status suspended-status">Suspended</span>
+                            {% else %}
+                            <span class="status active-status">Active</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <form
+                                method="POST"
+                                action="{% url 'toggle_user_status' user.id %}"
+                                class="action-form"
+                                onsubmit="return confirm('Are you sure you want to change this account status?');"
+                            >
+                                {% csrf_token %}
+
+                                {% if user.is_suspended %}
+                                <button class="action-btn activate-btn" type="submit">
+                                    Reactivate
+                                </button>
+                                {% else %}
+                                <button class="action-btn suspend-btn" type="submit">
+                                    Suspend
+                                </button>
+                                {% endif %}
+                            </form>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="empty">
+                            No users found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

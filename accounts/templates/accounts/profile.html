@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | GoldBet</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #071b16;
+            color: white;
+        }
+        .container {
+            max-width: 500px;
+            margin: 70px auto;
+            padding: 30px;
+            background: #102b22;
+            border-radius: 12px;
+        }
+        h1 { color: #e9bd45; }
+        .info {
+            padding: 15px;
+            margin: 15px 0;
+            background: #071b16;
+            border-radius: 7px;
+        }
+        a { color: #e9bd45; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>My GoldBet Profile</h1>
+
+    <div class="info">
+        <strong>Phone Number:</strong><br>
+        {{ request.user.phone }}
+    </div>
+
+    <div class="info">
+        <strong>Wallet Balance:</strong><br>
+        TSh {{ request.user.balance }}
+    </div>
+
+    <div class="info">
+        <strong>Account Status:</strong><br>
+        {% if request.user.is_suspended %}
+            Suspended
+        {% else %}
+            Active
+        {% endif %}
+    </div>
+
+    <p><a href="{% url 'dashboard' %}">Back to Dashboard</a></p>
+</div>
+
+</body>
+</html>

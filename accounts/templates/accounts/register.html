@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | GoldBet</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #071b16;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            width: 100%;
+            max-width: 420px;
+            padding: 35px;
+            background: #102b22;
+            border-radius: 14px;
+        }
+        h1 { color: #e9bd45; text-align: center; }
+        p { color: #b9c9c1; text-align: center; }
+        label { display: block; margin: 16px 0 7px; }
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #355647;
+            border-radius: 7px;
+            background: #071b16;
+            color: white;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 22px;
+            border: none;
+            border-radius: 7px;
+            background: #e9bd45;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .errorlist { color: #ff7777; }
+        a { color: #e9bd45; }
+        .bottom { margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>GOLDBET</h1>
+    <p>Create your account using your phone number</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% for field in form %}
+            <label>{{ field.label }}</label>
+            {{ field }}
+            {{ field.errors }}
+        {% endfor %}
+
+        <button type="submit">CREATE ACCOUNT</button>
+    </form>
+
+    <p class="bottom">
+        Already registered?
+        <a href="{% url 'login' %}">Login</a>
+    </p>
+</div>
+
+</body>
+</html>

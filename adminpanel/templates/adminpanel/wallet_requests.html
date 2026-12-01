@@ -1,0 +1,552 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoldBet | Wallet Management</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #E8BD50;
+            --black: #101010;
+            --white: #FFFFFF;
+            --green: #168653;
+            --red: #C63737;
+            --border: #E8E8E8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F4F4F4;
+            color: #171717;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .sidebar {
+            width: 255px;
+            background: var(--black);
+            color: var(--white);
+            position: fixed;
+            inset: 0 auto 0 0;
+            padding: 28px 18px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: var(--gold);
+            margin: 0 10px 8px;
+        }
+
+        .logo span {
+            color: var(--white);
+        }
+
+        .subtitle {
+            font-size: 10px;
+            color: #999;
+            letter-spacing: 2px;
+            margin: 0 10px 38px;
+        }
+
+        .menu-title {
+            color: #888;
+            font-size: 10px;
+            font-weight: 700;
+            margin: 25px 10px 12px;
+            letter-spacing: 1.5px;
+        }
+
+        .menu a {
+            display: block;
+            padding: 14px 12px;
+            margin-bottom: 5px;
+            border-radius: 8px;
+            color: #DDD;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: rgba(232,189,80,.13);
+            color: var(--gold);
+        }
+
+        .main {
+            margin-left: 255px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 75px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 0 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .topbar h2 {
+            font-size: 19px;
+            color: var(--black);
+        }
+
+        .admin-phone {
+            font-size: 12px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .content {
+            padding: 32px 35px;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            font-size: 25px;
+            color: var(--black);
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .message.success {
+            background: #DFF8EC;
+            color: #16794D;
+        }
+
+        .message.error {
+            background: #FFE3E3;
+            color: #B52D2D;
+        }
+
+        .message.warning {
+            background: #FFF3D3;
+            color: #946600;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 11px;
+        }
+
+        .summary-card p {
+            font-size: 11px;
+            color: #666;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .summary-card h3 {
+            font-size: 25px;
+            color: var(--black);
+        }
+
+        .summary-card.gold {
+            background: var(--black);
+            border-color: var(--black);
+        }
+
+        .summary-card.gold p {
+            color: #DDD;
+        }
+
+        .summary-card.gold h3 {
+            color: var(--gold);
+        }
+
+        .table-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .table-heading {
+            padding: 22px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .table-heading h3 {
+            font-size: 15px;
+            color: var(--black);
+            margin-bottom: 5px;
+        }
+
+        .table-heading p {
+            font-size: 11px;
+            color: #777;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 950px;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: var(--black);
+        }
+
+        th {
+            text-align: left;
+            color: white;
+            padding: 16px 15px;
+            font-size: 11px;
+        }
+
+        td {
+            padding: 16px 15px;
+            border-bottom: 1px solid #EEE;
+            font-size: 12px;
+            color: #333;
+        }
+
+        tbody tr:hover {
+            background: #FFFCF3;
+        }
+
+        .amount {
+            color: var(--black);
+            font-weight: 800;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .pending {
+            background: #FFF3D3;
+            color: #946600;
+        }
+
+        .approved {
+            background: #DFF8EC;
+            color: #16794D;
+        }
+
+        .rejected {
+            background: #FFE3E3;
+            color: #B52D2D;
+        }
+
+        .actions {
+            display: flex;
+            gap: 7px;
+        }
+
+        .action-form {
+            display: inline;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 6px;
+            padding: 8px 11px;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .approve {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .reject {
+            background: var(--black);
+            color: white;
+        }
+
+        .disabled {
+            color: #999;
+            font-size: 11px;
+        }
+
+        .empty {
+            padding: 40px;
+            text-align: center;
+            color: #777;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            font-size: 11px;
+            color: #888;
+        }
+
+        @media(max-width: 900px) {
+            .sidebar {
+                width: 70px;
+                padding: 25px 8px;
+            }
+
+            .logo {
+                font-size: 15px;
+                text-align: center;
+                margin: 0 0 8px;
+            }
+
+            .subtitle,
+            .menu-title {
+                display: none;
+            }
+
+            .menu a {
+                font-size: 0;
+                text-align: center;
+                padding: 15px 5px;
+            }
+
+            .menu a::first-letter {
+                font-size: 18px;
+            }
+
+            .main {
+                margin-left: 70px;
+            }
+
+            .content {
+                padding: 22px 15px;
+            }
+
+            .topbar {
+                padding: 0 15px;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .summary {
+                grid-template-columns: 1fr;
+            }
+
+            .heading h1 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">GOLD<span>BET</span></div>
+    <p class="subtitle">ADMINISTRATION PANEL</p>
+
+    <div class="menu">
+        <p class="menu-title">MAIN MENU</p>
+
+        <a href="{% url 'admin_dashboard' %}">▦ &nbsp; Dashboard</a>
+
+        <p class="menu-title">MANAGEMENT</p>
+
+        <a href="{% url 'admin_wallet_requests' %}" class="active">▣ &nbsp; Wallet Requests</a>
+        <a href="{% url 'admin_dashboard' %}#users">♙ &nbsp; Users</a>
+        <a href="{% url 'admin_dashboard' %}#matches">⚽ &nbsp; Football Matches</a>
+        <a href="{% url 'admin_dashboard' %}#bets">▤ &nbsp; Bet History</a>
+
+        <p class="menu-title">ACCOUNT</p>
+        <a href="{% url 'logout' %}">↪ &nbsp; Logout</a>
+    </div>
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <h2>Wallet Management</h2>
+        <div class="admin-phone">{{ request.user.phone }}</div>
+    </header>
+
+    <div class="content">
+
+        <section class="heading">
+            <h1>Wallet Requests</h1>
+            <p>Review and manage GoldBet user wallet transactions.</p>
+        </section>
+
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <section class="summary">
+
+            <div class="summary-card gold">
+                <p>TOTAL REQUESTS</p>
+                <h3>{{ wallet_requests|length }}</h3>
+            </div>
+
+            <div class="summary-card">
+                <p>PENDING REQUESTS</p>
+                <h3>{{ pending_count|default:0 }}</h3>
+            </div>
+
+            <div class="summary-card">
+                <p>APPROVED REQUESTS</p>
+                <h3>{{ approved_count|default:0 }}</h3>
+            </div>
+
+        </section>
+
+        <section class="table-card">
+
+            <div class="table-heading">
+                <h3>All Wallet Transactions</h3>
+                <p>Approve or reject pending deposit requests.</p>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>USER PHONE</th>
+                            <th>TYPE</th>
+                            <th>AMOUNT</th>
+                            <th>PAYMENT METHOD</th>
+                            <th>REFERENCE</th>
+                            <th>STATUS</th>
+                            <th>DATE</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in wallet_requests %}
+                        <tr>
+                            <td>#{{ item.id }}</td>
+
+                            <td>{{ item.user.phone }}</td>
+
+                            <td>{{ item.get_request_type_display }}</td>
+
+                            <td class="amount">
+                                TSh {{ item.amount|floatformat:2 }}
+                            </td>
+
+                            <td>{{ item.payment_method|default:"—" }}</td>
+
+                            <td>{{ item.reference|default:"—" }}</td>
+
+                            <td>
+                                <span class="status {{ item.status }}">
+                                    {{ item.get_status_display }}
+                                </span>
+                            </td>
+
+                            <td>{{ item.created_at|date:"d M Y" }}</td>
+
+                            <td>
+                                {% if item.status == 'pending' and item.request_type == 'deposit' %}
+                                <div class="actions">
+
+                                    <form method="POST"
+                                          action="{% url 'review_wallet_request' item.id %}"
+                                          class="action-form">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="action" value="approve">
+                                        <button type="submit"
+                                                class="btn approve"
+                                                onclick="return confirm('Approve this deposit and credit the user wallet?');">
+                                            APPROVE
+                                        </button>
+                                    </form>
+
+                                    <form method="POST"
+                                          action="{% url 'review_wallet_request' item.id %}"
+                                          class="action-form">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="action" value="reject">
+                                        <button type="submit"
+                                                class="btn reject"
+                                                onclick="return confirm('Are you sure you want to reject this request?');">
+                                            REJECT
+                                        </button>
+                                    </form>
+
+                                </div>
+                                {% elif item.status == 'pending' %}
+                                    <span class="disabled">Withdrawal review not enabled</span>
+                                {% else %}
+                                    <span class="disabled">Reviewed</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="9" class="empty">
+                                No wallet requests found.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            © {% now "Y" %} GoldBet. All Rights Reserved.
+        </footer>
+
+    </div>
+</main>
+
+</body>
+</html>

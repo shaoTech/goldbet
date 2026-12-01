@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | GoldBet</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #071b16;
+            color: white;
+        }
+
+        header {
+            background: #102b22;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #e9bd45;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logout {
+            background: #e9bd45;
+            color: #071b16;
+            padding: 10px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            color: #e9bd45;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #102b22;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #294638;
+        }
+
+        .card h3 {
+            color: #b9c9c1;
+        }
+
+        .balance {
+            font-size: 28px;
+            color: #e9bd45;
+            font-weight: bold;
+        }
+
+        .card a {
+            color: #e9bd45;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            color: #84978e;
+            padding: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">GOLDBET</div>
+    <a href="{% url 'logout' %}" class="logout">Logout</a>
+</header>
+
+<main>
+
+    <div class="welcome">
+        <h1>Welcome to GoldBet!</h1>
+        <p>Your account is ready.</p>
+        <p>Phone: {{ request.user.phone }}</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Wallet Balance</h3>
+            <div class="balance">
+                TSh {{ request.user.balance }}
+            </div>
+            <p><a href="#">Manage Wallet</a></p>
+        </div>
+
+        <div class="card">
+            <h3>My Bets</h3>
+            <p>View your betting history.</p>
+            <a href="#">View Bets</a>
+        </div>
+
+        <div class="card">
+            <h3>My Profile</h3>
+            <p>Manage your account information.</p>
+            <a href="{% url 'profile' %}">View Profile</a>
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+    © 2026 GoldBet. All rights reserved. crafted by ShaoTech
+</footer>
+
+</body>
+</html>
